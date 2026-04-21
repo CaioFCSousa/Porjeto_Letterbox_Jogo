@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎮 GameTracker & Save Manager - Master Doc
 
-## Getting Started
+> **Status:** 🔴 Planejamento  
+> **Tech Stack:** Next.js (Frontend), Python/FastAPI (Backend), Supabase (Auth/DB/Storage)  
+> **Objetivo:** Estudo Fullstack, Gestão de Backlog e Backup de Saves.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🎨 Identidade Visual e UI
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Paletas de Cores Sugeridas
+- **Opção 1 (Teal & Orange):** `#196774` (Principal), `#90A19D`, `#F0941F`, `#EF6024`.
+- **Opção 2 (Deep Ocean):** `#025259`, `#007172`, `#F29325`, `#D94F04`, `#F4E2DE`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Componentes de Interface (Baseado no Canvas)
+- **Dashboard Principal:** - Header com Nome do Usuário.
+	- Contador de Jogos e Saves.
+	- Seção "Jogos Favoritos": Grid com 4 slots.
+	- Seção "Zerados Recente": Grid com 4 slots.
+	- Lateral "Watchlist": Lista de jogos para o futuro.
+- **Galeria de Jogos:** Grid completo com paginação numérica.
+- **Auth:** Telas de Login e Cadastro.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ⚙️ Funcionalidades Logicamente Estruturadas
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Fluxo de Adição de Jogo (Modal Overlay) 
+Ao clicar em "Adicionar Game", o usuário escolhe entre:
+- **Modo Watchlist (Simples):** Apenas Nome do Jogo e Capa.
+- **Modo Registro (Completo):** - Nome e Capa do Jogo.
+	- Tempo para zerar.
+	- Upload do arquivo de Save.
+	- Review textual e Nota (5 estrelas).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Estados de Interação (Modais)
+- **Modo Leitura (Default):** Ao clicar em um card, abre um modal para visualizar detalhes e fazer **Download do Save**.
+- **Modo Edição:** Habilita os campos para alterar informações já salvas.
+- **Gerador de Card:** Botão para exportar uma imagem estilizada com: *Capa + Nota + Tempo de Jogo*.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🏗️ Arquitetura Técnica & Dados
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Backend (Python/FastAPI)
+- **Metadados:** Integração com API IGDB (Twitch) para busca automática de capas.
+- **Files:** Processamento de uploads de saves antes de enviar ao Supabase.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Estrutura de Banco de Dados (Supabase)
+| Tabela | Coluna | Tipo | Descrição |
+| :--- | :--- | :--- | :--- |
+| **profiles** | `id` | UUID (PK) | Relacionado ao Auth do Supabase. |
+| **games** | `id` | INT | ID único da API externa (IGDB). |
+| **user_entries** | `id` | UUID | Dados do usuário (Review, Nota, Tempo, URL do Save). |
+| **user_entries** | `is_watchlist` | BOOLEAN | Define se o jogo é apenas um desejo ou se foi jogado. |
+
+---
+
+## 🚀 Roteiro de Estudos (To-Do)
+
+### Fase 1: Setup & UI
+- [ ] Inicializar Next.js com Tailwind CSS usando a **Paleta 1 ou 2**.
+- [ ] Criar o componente `Modal` que alterna entre visualização e edição.
+- [ ] Desenvolver a Dashboard conforme o desenho do Canvas.
+
+### Fase 2: Backend & Integração
+- [ ] Configurar FastAPI para buscar nomes de jogos via API IGDB.
+- [ ] Implementar lógica de upload de arquivos (Multipart/form-data).
+- [ ] Configurar Row Level Security (RLS) no Supabase para segurança.
+
+### Fase 3: "O Card Social"
+- [ ] Estudar biblioteca `html-to-image` para gerar o card de compartilhamento da nota.
+
+---
+
+## 📝 Notas de Estudo Pessoais
+- *Como gerenciar estados complexos de modais no Next.js?*
+- *Diferença entre salvar o Save File no DB vs Storage (Bucket).*
